@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر غرفة طباعة الامتحانات</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#253e46;background:#edf1ed;font-size:16px;line-height:1.7;color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:28px 16px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #367d70;outline-offset:3px}button{border:1px solid #ccd9d2;border-radius:7px;padding:8px 14px;min-height:44px;background:#fffdf5;color:#253e46}.primary,nav button[aria-pressed=true]{background:#235f54;color:white;border-color:#235f54}.book{max-width:900px;margin:auto;background:#fffdf5;border:1px solid #d3ddd5;border-radius:12px 4px 4px 12px;box-shadow:0 5px 0 #dce4dc;overflow:hidden}header{padding:24px 30px 18px}h1{font-size:26px;font-weight:500;margin:3px 0}h2{font-size:20px;font-weight:500;margin:0 0 10px}p{margin:0}.eyebrow{font-size:12px;color:#235f54;letter-spacing:1px}.hint{font-size:13px;color:#53655f}.toolbar{padding:12px 30px;background:#edf2ec}.toolbar-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.track{height:5px;background:#d6e1da;margin-top:10px;border-radius:5px;overflow:hidden}.fill{height:100%;background:#235f54;width:0}nav{display:flex;gap:7px;flex-wrap:wrap;padding:14px 30px;border-bottom:1px solid #dce5e3}nav button{font-size:14px}.sheet{position:relative;padding:24px 52px 30px 28px;min-height:400px;background:repeating-linear-gradient(transparent 0,transparent 35px,#dce5e3 35px,#dce5e3 36px)}.sheet:before{content:"";position:absolute;right:30px;top:0;bottom:0;border-right:1px solid #d9a7a0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}label{display:block;font-size:14px}input,textarea,select{width:100%;min-width:0;background:#fffdf5;color:#253e46;border:1px solid #ccd9d2;border-radius:5px;padding:8px 10px;min-height:44px}textarea{resize:vertical;min-height:88px}.space{margin-top:20px}.check-row{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px;padding:14px 0;border-bottom:1px solid #dce5e3;background:#fffdf5}.check-label{display:flex;align-items:flex-start;gap:10px;font-size:16px}.check-label input{width:22px;height:22px;min-height:22px;flex-shrink:0;margin:4px 0 0;accent-color:#235f54}.check-label small{display:block;color:#53655f;font-size:13px}.check-row select{width:125px;font-size:13px}.check-row.done .item-title{text-decoration:line-through;color:#547269}.check-row.na .item-title{color:#65716d}.section-note{margin-top:20px}footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 28px;border-top:1px solid #dce5e3}.actions{display:flex;gap:8px;flex-wrap:wrap}.summary{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 Tahoma,Arial,sans-serif;background:#fffdf5;margin:0;padding:12px}.print-area{display:none}[hidden]{display:none!important}@media(max-width:560px){body{padding:10px 8px}.grid{grid-template-columns:1fr}header,.toolbar,nav{padding-right:18px;padding-left:18px}.sheet{padding-right:30px;padding-left:15px}.sheet:before{right:16px}.check-row{grid-template-columns:1fr}.check-row select{margin-right:32px;width:145px;max-width:calc(100% - 32px)}h1{font-size:23px}}
+@page{size:A4;margin:16mm}@media print{body{padding:0;background:white;color:black}.book{display:none}.print-area{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.8 Tahoma,Arial,sans-serif;color:black;background:white}}
+</style>
+</head>
+<body>
+<main class="book">
+<header><div class="eyebrow">دفتر الأستاذ / غرفة طباعة الامتحانات</div><h1>قبل ما تغادر… راجع قائمتك</h1><p class="hint">قائمة مبدئية تُراجع وفق إجراءات مؤسستك. لا تكتب أسئلة الامتحان أو بيانات الطلاب هنا.</p></header>
+<div class="toolbar"><div class="toolbar-top"><span id="progress-text" aria-live="polite"></span><span id="page-text"></span></div><div id="progress" class="track" role="progressbar" aria-label="نسبة البنود المنجزة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div></div>
+<nav aria-label="صفحات الدفتر"><button data-page="0" aria-pressed="true">بيانات المهمة</button><button data-page="1" aria-pressed="false">قبل الطباعة</button><button data-page="2" aria-pressed="false">أثناء الطباعة</button><button data-page="3" aria-pressed="false">قبل المغادرة</button><button data-page="4" aria-pressed="false">الملخص</button></nav>
+<div class="sheet">
+<section data-panel="0"><h2>مهمة الطباعة</h2><div class="grid">
+<label>اسم الأستاذ<input id="teacher" maxlength="100" placeholder="اسم المسؤول عن المهمة"></label>
+<label>المقرر / رمز الامتحان<input id="course" maxlength="120" placeholder="مثال: رياضيات — المستوى الثاني"></label>
+<label>تاريخ الامتحان<input id="exam-date" type="date"></label>
+<label>نسخة / نموذج الامتحان<input id="version" maxlength="80" placeholder="مثال: النسخة النهائية — نموذج أ"></label>
+<label>عدد النسخ الأساسية<input id="copies" type="number" min="0" step="1" placeholder="٠"></label>
+<label>عدد النسخ الاحتياطية المعتمدة<input id="spares" type="number" min="0" step="1" placeholder="٠"></label>
+<label>عدد صفحات النسخة الواحدة<input id="pages" type="number" min="1" step="1" placeholder="عدد الصفحات"></label>
+<label>طريقة الطباعة<select id="sides"><option value="">لم يُحدّد</option><option>وجه واحد</option><option>وجهان</option></select></label>
+<label>اسم المستلم / جهة التسليم<input id="recipient" maxlength="120" placeholder="يُستكمل عند التسليم"></label>
+<label>عدد النسخ السليمة الفعلي<input id="actual" type="number" min="0" step="1" placeholder="يُستكمل بعد العدّ"></label>
+</div><p class="hint space" id="count-note"></p><p class="hint space">المدخلات تبقى في الصفحة الحالية ولا تُحفظ بعد إغلاقها أو تحديثها. اطبع الملخص أو احفظه PDF للاحتفاظ به.</p></section>
+<section data-panel="1" hidden><h2>قبل الطباعة</h2><div id="checks-1"></div><label class="section-note">ملاحظات قبل الطباعة<textarea id="note-1" maxlength="2000" placeholder="أي نقص أو متابعة لازمة…"></textarea></label></section>
+<section data-panel="2" hidden><h2>أثناء الطباعة</h2><div id="checks-2"></div><label class="section-note">ملاحظات أثناء الطباعة<textarea id="note-2" maxlength="2000" placeholder="ملاحظات على الجودة أو الكمية…"></textarea></label></section>
+<section data-panel="3" hidden><h2>قبل المغادرة</h2><div id="checks-3"></div><label class="section-note">ملاحظات التسليم والمتابعة<textarea id="note-3" maxlength="2000" placeholder="بنود معلّقة أو معلومات التسليم…"></textarea></label></section>
+<section data-panel="4" hidden><h2>ملخص مهمة الطباعة</h2><p class="hint">«لا ينطبق» مستبعد من نسبة الإنجاز. اكتمال القائمة لا يُغني عن اعتماد المؤسسة.</p><pre class="summary" id="summary"></pre></section>
+</div>
+<footer><span class="hint" id="footer-status"></span><div class="actions"><button id="back" hidden>→ السابق</button><button id="print" hidden>طباعة الملخص</button><button id="next" class="primary">التالي ←</button></div></footer>
+</main>
+<pre class="print-area" id="print-area" dir="rtl"></pre>
+<script>
+(()=>{
+const sections=[
+{title:'قبل الطباعة',items:[
+['النسخة النهائية المعتمدة جاهزة','تأكد من اسم الملف وإصداره، وعدم استخدام مسودة قديمة.'],
+['بيانات رأس الورقة صحيحة','المقرر، المستوى، التاريخ، الزمن، والدرجة الكلية حسب النموذج المعتمد.'],
+['الأسئلة والتعليمات والدرجات مُراجعة','راجع التسلسل، المجموع، ووضوح المطلوب، وأن الإجابات والتعليقات غير ظاهرة.'],
+['الصفحات والمرفقات كاملة','راجع الترقيم، ترتيب الصفحات، والجداول والصور والمرفقات المطلوبة.'],
+['عدد النسخ والاحتياطي محدّد','وفق العدد والتعليمات المعتمدة، مع فصل النماذج المختلفة إن وجدت.'],
+['إعدادات الطباعة مُراجعة','المقاس، الاتجاه، وجه أو وجهان، ترتيب النسخ، ومقياس الطباعة.'],
+['الملف والطابعة في المكان المصرّح به','استخدم الجهاز والطابعة المخصصين وفق قواعد سرية الامتحانات.']
+]},
+{title:'أثناء الطباعة',items:[
+['طبعت نسخة تجريبية وراجعتها','قبل تشغيل الكمية الكاملة.'],
+['النصوص والصور واضحة وكاملة','راجع الحواف والرموز والجداول وعدم سقوط أجزاء من الصفحة.'],
+['ترتيب الصفحات والوجهين سليم','تحقق من اتجاه التقليب وعدم وجود صفحات ناقصة أو مكررة.'],
+['النسخ تحت المتابعة أثناء خروجها','استلم الأوراق فورًا ولا تتركها مكشوفة أو دون إشراف.'],
+['النسخ السليمة عُدّت فعليًا','قارن الناتج بالعدد المطلوب والاحتياطي وأدخل العدد الفعلي.'],
+['جُمعت كل نسخة ودُبّست بالطريقة المعتمدة','مع إبقاء نماذج الامتحان المختلفة منفصلة.']
+]},
+{title:'قبل المغادرة',items:[
+['جُمعت المسودات والنسخ التالفة والزائدة','بما فيها النسخة التجريبية والأوراق الناتجة عن انحشار الطابعة.'],
+['عولجت أوراق الامتحان غير المستخدمة وفق السياسة','سلّمها للإتلاف الآمن أو الإجراء المعتمد؛ لا تضعها في سلة عادية.'],
+['وُضعت النسخ في المظاريف أو الحاويات المعتمدة','راجع العدد والبيانات الخارجية وأغلقها حسب الإجراء المعتمد.'],
+['تم التسليم للشخص أو الجهة المخوّلة','دوّن المستلم وأي سجل تسليم مطلوب.'],
+['راجعت الطابعة وأماكن العمل','درج الإخراج، الماسح، الأدراج والأسطح؛ لا توجد أوراق متروكة.'],
+['راجعت مهام الطباعة والملفات المؤقتة','عالج المتبقي حسب سياسة المؤسسة دون حذف نسخ يجب الاحتفاظ بها.'],
+['أخذت وسائط التخزين وأغلقت الجلسة','استرجع متعلقاتك وسجّل الخروج من الأجهزة المستخدمة.']
+]}];
+let page=0;const states=sections.map(s=>s.items.map(()=> 'pending'));
+const $=id=>document.getElementById(id);
+sections.forEach((section,si)=>section.items.forEach(([title,hint],i)=>{
+const row=document.createElement('div');row.className='check-row';
+const label=document.createElement('label');label.className='check-label';
+const cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('aria-label',title);
+const text=document.createElement('span');const name=document.createElement('span');name.className='item-title';name.textContent=title;const sub=document.createElement('small');sub.textContent=hint;text.append(name,sub);label.append(cb,text);
+const select=document.createElement('select');select.setAttribute('aria-label','حالة: '+title);
+[['pending','لم يتم'],['done','تم'],['na','لا ينطبق']].forEach(([value,title])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=title;select.append(opt)});
+function change(value){states[si][i]=value;cb.checked=value==='done';cb.indeterminate=value==='na';select.value=value;row.classList.toggle('done',value==='done');row.classList.toggle('na',value==='na');update();}
+cb.addEventListener('change',()=>change(cb.checked?'done':'pending'));select.addEventListener('change',()=>change(select.value));row.append(label,select);$('checks-'+(si+1)).append(row);
+}));
+const fields=['teacher','course','exam-date','version','copies','spares','pages','sides','recipient','actual','note-1','note-2','note-3'];
+const val=id=>$(id).value.trim();const display=id=>val(id)||'لم يُدوّن';
+function quantity(id){const s=val(id);return s!==''&&/^\d+$/.test(s)?Number(s):null;}
+function counts(){const flat=states.flat();return {done:flat.filter(s=>s==='done').length,pending:flat.filter(s=>s==='pending').length,na:flat.filter(s=>s==='na').length,total:flat.length};}
+function countMessage(){const c=quantity('copies'),s=quantity('spares'),a=quantity('actual');if(c===null||s===null)return 'أدخل عدد النسخ الأساسية والاحتياطية (٠ إذا لم توجد) لحساب العدد المطلوب.';const total=c+s;return 'العدد المطلوب: '+total+' نسخة'+(a===null?' · العدد الفعلي لم يُدوّن.':a===total?' · العدد الفعلي مطابق.':' · العدد الفعلي: '+a+' · الفرق: '+(a-total)+' نسخة.');}
+function summary(){const c=counts();const lines=['دفتر غرفة طباعة الامتحانات — ملخص المراجعة','الأستاذ: '+display('teacher'),'المقرر / رمز الامتحان: '+display('course'),'تاريخ الامتحان: '+display('exam-date'),'النسخة / النموذج: '+display('version'),'النسخ الأساسية: '+display('copies')+' | الاحتياطية: '+display('spares'),'صفحات النسخة: '+display('pages')+' | الطباعة: '+display('sides'),'المستلم / جهة التسليم: '+display('recipient'),'العدد الفعلي السليم: '+display('actual'),countMessage(),'','تم: '+c.done+' | متبقٍ: '+c.pending+' | لا ينطبق: '+c.na,''];
+if(c.pending){lines.push('البنود المتبقية:');sections.forEach((s,si)=>s.items.forEach(([t],i)=>{if(states[si][i]==='pending')lines.push('• '+t)}));lines.push('');}
+sections.forEach((s,si)=>{lines.push(s.title);s.items.forEach(([t],i)=>lines.push('['+({done:'تم',pending:'لم يتم',na:'لا ينطبق'}[states[si][i]])+'] '+t));lines.push('ملاحظات: '+display('note-'+(si+1)),'');});lines.push('قائمة مبدئية تُراجع وفق إجراءات المؤسسة.');return lines.join('\n');}
+function update(){const c=counts();const applicable=c.total-c.na;const pct=applicable?Math.round(c.done/applicable*100):0;$('progress-text').textContent='تم '+c.done+' من '+applicable+' بندًا منطبقًا · متبقٍ '+c.pending+' · لا ينطبق '+c.na;$('fill').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',pct);$('progress').setAttribute('aria-valuetext',applicable?pct+'%':'لا توجد بنود منطبقة');$('count-note').textContent=countMessage();$('footer-status').textContent=c.pending?'باقي '+c.pending+' بندًا للمراجعة':applicable?'لا توجد بنود معلّقة ضمن القائمة':'كل البنود محددة «لا ينطبق»';$('summary').textContent=summary();$('print-area').textContent=summary();}
+function show(n){page=n;document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=Number(el.dataset.panel)!==n);document.querySelectorAll('[data-page]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.page)===n)));$('back').hidden=n===0;$('print').hidden=n!==4;$('next').textContent=n===4?'العودة للمهمة':'التالي ←';$('page-text').textContent='صفحة '+(n+1)+' من ٥';update();}
+fields.forEach(id=>$(id).addEventListener('input',update));document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>show(Number(el.dataset.page))));$('back').addEventListener('click',()=>show(Math.max(0,page-1)));$('next').addEventListener('click',()=>show((page+1)%5));$('print').addEventListener('click',()=>{update();window.print();});window.addEventListener('beforeprint',update);show(0);
+})();
+</script>
+</body></html>
