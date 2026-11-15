@@ -10,7 +10,7 @@
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Anesthesia Notebook" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer" title="Anesthesia Notebook" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -1917,6 +1917,21 @@ html&gt;body{padding:0}&lt;/style&gt;
     #anesthesia-notebook .count{font-size:13px}
     #anesthesia-notebook #an-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/2 Tahoma,Arial,sans-serif;margin:12px 0;background:var(--paper);padding:12px}
     #anesthesia-notebook [hidden]{display:none!important}
+    #anesthesia-notebook .footer-actions{display:flex;gap:8px;flex-wrap:wrap}
+    @page{size:A4;margin:16mm}
+    @media print{
+      html,body{height:auto!important;min-height:0!important;overflow:visible!important;background:white!important;color:black!important;padding:0!important;margin:0!important}
+      #anesthesia-notebook{--paper:white;--ink:black;color:black!important}
+      #anesthesia-notebook .book{border:0;box-shadow:none;border-radius:0;overflow:visible}
+      #anesthesia-notebook header,#anesthesia-notebook nav,#anesthesia-notebook footer{display:none!important}
+      #anesthesia-notebook .sheet{background:none;padding:0;min-height:0;overflow:visible}
+      #anesthesia-notebook .sheet:before{display:none}
+      #anesthesia-notebook [data-panel]{display:none!important}
+      #anesthesia-notebook [data-panel=&quot;3&quot;]{display:block!important}
+      #anesthesia-notebook [data-panel=&quot;3&quot;]&gt;:not(#an-summary){display:none!important}
+      #anesthesia-notebook #an-summary{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;font:12pt/1.8 Tahoma,Arial,sans-serif;color:black;background:white;margin:0;padding:0}
+    }
+
     @media(max-width:520px){#anesthesia-notebook .grid{grid-template-columns:1fr}#anesthesia-notebook .sheet{padding-right:30px;padding-left:14px}#anesthesia-notebook .sheet:before{right:16px}#anesthesia-notebook header,#anesthesia-notebook nav{padding-right:18px;padding-left:18px}}
   &lt;/style&gt;
   &lt;div class=&quot;book&quot;&gt;
@@ -1950,7 +1965,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;button type=&quot;button&quot; id=&quot;an-select&quot; class=&quot;space&quot;&gt;تحديد نص الملخص&lt;/button&gt;
       &lt;/section&gt;
     &lt;/div&gt;
-    &lt;footer&gt;&lt;span id=&quot;an-status&quot; class=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; id=&quot;an-next&quot; class=&quot;primary&quot;&gt;التالي ←&lt;/button&gt;&lt;/footer&gt;
+    &lt;footer&gt;&lt;span id=&quot;an-status&quot; class=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;&lt;div class=&quot;footer-actions&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;an-print&quot; hidden&gt;طباعة الملخص&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;an-next&quot; class=&quot;primary&quot;&gt;التالي ←&lt;/button&gt;&lt;/div&gt;&lt;/footer&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;script&gt;
@@ -1979,13 +1994,15 @@ html&gt;body{padding:0}&lt;/style&gt;
    const lines=[&#x27;مسودة زيارة ما قبل التخدير — بيانات تجريبية&#x27;,&#x27;الحالة: &#x27;+useful(v.case),&#x27;العمر: &#x27;+useful(v.age),&#x27;الإجراء: &#x27;+useful(v.procedure),&#x27;مكان التقييم: &#x27;+v.setting,&#x27;ملاحظة افتتاحية: &#x27;+useful(v.intro),&#x27;&#x27;,...topics.map(([id,title])=&gt;title+&#x27;: &#x27;+v[id]+([&#x27;نعم&#x27;,&#x27;غير معروف&#x27;].includes(v[id])?&#x27; — &#x27;+useful(v[id+&#x27;Detail&#x27;]):&#x27;&#x27;)),&#x27;&#x27;,&#x27;الفحص ومجرى الهواء: &#x27;+useful(v.exam),&#x27;الفحوصات والمستندات: &#x27;+useful(v.tests),&#x27;المتابعة وخطة الطبيب: &#x27;+useful(v.plan),&#x27;&#x27;,&#x27;أسئلة لم تُسأل: &#x27;+(topics.filter(([id])=&gt;v[id]===&#x27;لم يُسأل بعد&#x27;).map(([,t])=&gt;t).join(&#x27;، &#x27;)||&#x27;لا يوجد ضمن هذا النموذج&#x27;),&#x27;هذا النموذج لا يقرر جاهزية المريض أو خطة التخدير.&#x27;];
    root.querySelector(&#x27;#an-summary&#x27;).textContent=lines.join(&#x27;\n&#x27;);root.querySelector(&#x27;#an-copy&#x27;).value=lines.join(&#x27;\n&#x27;);
  }
- function show(n){page=n;root.querySelectorAll(&#x27;[data-panel]&#x27;).forEach(el=&gt;el.hidden=Number(el.dataset.panel)!==page);root.querySelectorAll(&#x27;[data-page]&#x27;).forEach(el=&gt;el.setAttribute(&#x27;aria-pressed&#x27;,String(Number(el.dataset.page)===page)));root.querySelector(&#x27;#an-next&#x27;).textContent=page===3?&#x27;العودة للزيارة&#x27;:&#x27;التالي ←&#x27;;update();}
+ function show(n){page=n;root.querySelector(&#x27;#an-print&#x27;).hidden=page!==3;root.querySelectorAll(&#x27;[data-panel]&#x27;).forEach(el=&gt;el.hidden=Number(el.dataset.panel)!==page);root.querySelectorAll(&#x27;[data-page]&#x27;).forEach(el=&gt;el.setAttribute(&#x27;aria-pressed&#x27;,String(Number(el.dataset.page)===page)));root.querySelector(&#x27;#an-next&#x27;).textContent=page===3?&#x27;العودة للزيارة&#x27;:&#x27;التالي ←&#x27;;update();}
  function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{screen:&#x27;دفتر تجريبي لتقييم ما قبل التخدير&#x27;,page:page+1},privateContent:{values:values(),page}}).catch(()=&gt;{});}
  function restore(state){const data=state?.privateContent;if(!data)return;fields.forEach(el=&gt;{const val=data.values?.[el.dataset.field];if(typeof val===&#x27;string&#x27;)el.value=val;});show(Number.isInteger(data.page)&amp;&amp;data.page&gt;=0&amp;&amp;data.page&lt;=3?data.page:0);}
  root.querySelectorAll(&#x27;[data-page]&#x27;).forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,()=&gt;{show(Number(btn.dataset.page));save();}));
  root.querySelector(&#x27;#an-next&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{show((page+1)%4);save();});
  fields.forEach(el=&gt;{el.addEventListener(&#x27;input&#x27;,update);el.addEventListener(&#x27;change&#x27;,()=&gt;{update();save();});});
  root.querySelector(&#x27;#an-select&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const el=root.querySelector(&#x27;#an-copy&#x27;);el.focus();el.select();});
+ root.querySelector(&#x27;#an-print&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{update();window.print();});
+ window.addEventListener(&#x27;beforeprint&#x27;,update);
  update();restore(window.openai?.widgetState);
  window.addEventListener(&#x27;openai:set_globals&#x27;,e=&gt;{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);});
 })();
